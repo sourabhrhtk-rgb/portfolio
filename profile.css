@@ -1,0 +1,288 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+body{
+    height: 100vh;
+    background: url("background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 50px 5%;
+}
+.container{
+    position: relative;
+    background: rgba(255, 255, 255, .1);
+    border: 2px solid rgba(255, 255, 255, .2);
+    height: 100%;
+    border-radius: 30px;
+    backdrop-filter: blur(30px);
+    transform: scale(0);
+    animation: zoom-in 1s ease forwards;
+}
+@keyframes zoom-in{
+    100%{
+        transform: scale(1);
+    }
+}
+header{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+.animated{
+    transform: translateY(30px);
+    opacity: 0;
+    animation:slide-in 1s ease forwards;
+    animation-delay: 1s ;
+}
+@keyframes slide-in{
+    100%{
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+.logo{
+    font-size: 25px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+.navbar a{
+    font-size: 18px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 35px;
+    border-bottom: 2px solid transparent;
+}
+.navbar a:hover{
+border-color: #fff;
+}
+.home{
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 50px;
+    padding: 50px 5%;
+    color: #fff;
+    animation-delay: 1.5s;
+}
+.home-details h1{
+    font-size: 55px;
+    line-height: 1;
+}
+.home-details h2{
+    font-size: 32px;
+}
+.home-details p{
+    margin: 10px 0 20px;
+}
+.home-details .download-social{
+    display: flex;
+    align-items: center;
+}
+.btn{
+    display: inline-block;
+    padding: 10px 30px;
+    background-color: #fff;
+    border: 2px solid #fff;
+    border-radius: 40px;
+    box-shadow: 0 0 10px #fff;
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+}
+.btn:hover{
+    background: transparent;
+    box-shadow: none;
+    color: #fff;
+}
+.home-details .social-icons{
+    margin-left: 20px;
+}
+.home-details .social-icons a{
+    display: inline-flex;
+    padding: 8px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    font-size: 20px;
+    color: #fff;
+    text-decoration: none;
+    margin: 0 8px;
+}
+.home-details .social-icons a:hover{
+    background: #fff;
+    box-shadow: 0 0 10px #fff;
+    color: #333;
+}
+.home-img .img-box{
+    position: relative;
+    width: 24vw;
+    height: 24vw;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #fff;
+    overflow: hidden;
+}
+.home-img .img-box img{
+    position: absolute;
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+/* ===========================
+   Tablet (992px and below)
+=========================== */
+@media (max-width: 992px) {
+
+    body{
+        padding: 30px 3%;
+    }
+
+    .home{
+        gap: 30px;
+    }
+
+    .home-details h1{
+        font-size: 45px;
+    }
+
+    .home-details h2{
+        font-size: 28px;
+    }
+
+    .home-img .img-box{
+        width: 35vw;
+        height: 35vw;
+    }
+
+    .navbar a{
+        margin-left: 20px;
+        font-size: 16px;
+    }
+}
+
+
+/* ===========================
+   Mobile (768px and below)
+=========================== */
+@media (max-width: 768px) {
+
+    body{
+        height: auto;
+        padding: 20px;
+    }
+
+    .container{
+        height: auto;
+        padding-bottom: 40px;
+    }
+
+    header{
+        position: static;
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .navbar{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .navbar a{
+        margin: 0;
+        font-size: 16px;
+    }
+
+    .home{
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+        padding-top: 30px;
+        gap: 30px;
+    }
+
+    .home-img .img-box{
+        width: 260px;
+        height: 260px;
+    }
+
+    .home-details h1{
+        font-size: 40px;
+    }
+
+    .home-details h2{
+        font-size: 24px;
+    }
+
+    .home-details p{
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .download-social{
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .home-details .social-icons{
+        margin-left: 0;
+    }
+
+}
+
+
+/* ===========================
+   Small Mobile (480px and below)
+=========================== */
+@media (max-width: 480px){
+
+    .logo{
+        font-size: 22px;
+    }
+
+    .navbar a{
+        font-size: 14px;
+    }
+
+    .home-details h1{
+        font-size: 32px;
+    }
+
+    .home-details h2{
+        font-size: 20px;
+    }
+
+    .home-details p{
+        font-size: 14px;
+    }
+
+    .btn{
+        padding: 10px 22px;
+        font-size: 14px;
+    }
+
+    .home-img .img-box{
+        width: 200px;
+        height: 200px;
+    }
+
+    .home-details .social-icons a{
+        font-size: 18px;
+        margin: 5px;
+    }
+
+}
+
+
